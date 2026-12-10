@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://chrdenauhbkb2"]
 
 [ext_resource type="Material" uid="uid://dcp258ghdupuw" path="res://resources/materials/Brown.tres" id="1_ldeor"]
+[ext_resource type="Material" uid="uid://c2pw4dy1xjum5" path="res://resources/materials/Fence.tres" id="2_a2x81"]
 [ext_resource type="PackedScene" uid="uid://ube4gxm1bqcv" path="res://resources/models/phase2/electric_panel_door.tscn" id="2_lllrk"]
 [ext_resource type="Script" uid="uid://dacaijey35bqu" path="res://scripts/interact/interactable.gd" id="2_u0xnv"]
 [ext_resource type="PackedScene" uid="uid://dwx6rwlvjkrdw" path="res://resources/models/phase2/cog_holder.tscn" id="3_4xmi7"]
@@ -25,22 +26,6 @@
 [ext_resource type="Texture2D" uid="uid://cyvbdnet6e2sm" path="res://resources/sprites/map/start_map.png" id="14_tx5cs"]
 [ext_resource type="Texture2D" uid="uid://bka73mhdtn6be" path="res://resources/sprites/map/end_map.png" id="15_t3bvy"]
 [ext_resource type="Script" uid="uid://tfmgoftaw40j" path="res://scripts/enabler_only_on_scene.gd" id="25_2er0s"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpcx1"]
-resource_name = "Brown"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.6705884, 0.3215687, 0.21176474, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ff3q"]
-resource_name = "Fence"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.3725491, 0.34117657, 0.30980396, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4olkl"]
 _surfaces = [{
@@ -75,7 +60,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 318,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAZABsAGgAcABgAGwAdABoAGAAcAB4AHQAbAB8AHgAfABgAHwAeAB0AIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwALwAuADAAMAAxAC8AMQAwADIAMgAzADEANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwAPAA/AEAAQABBADwAQQBAAEIAQgBDAEEARABFAEYARgBHAEQASABJAEoASgBLAEgATABJAEgASABNAEwATgBJAEwATABPAE4AUABOAE8ATwBRAFAAUABSAFMAUwBUAFAAVQBWAFQAVABXAFUAWABZAFoAWgBbAFgAWwBaAFwAXABdAFsAXgBfAGAAYABhAF4AYgBjAGQAZABlAGIAZgBnAGgAaABpAGYAagBrAGwAbABtAGoAagBtAG4AbgBvAGoAcABxAHIAcgBzAHAAdAB1AHYAdgB3AHQAeAB5AHoAegB7AHgAfAB9AH4AfgB/AHwAgACBAIIAggCDAIAAhACDAIIAggCFAIQAhgCHAIgAiACJAIYAiACHAIoAigCLAIgAjACNAI4AjgCPAIwAkACRAJIAkgCTAJAAlACVAJYAlgCXAJQAmACZAJoAmgCbAJgAnACdAJ4AngCfAJwAoAChAKIAogCjAKAApAClAKYApgCnAKQAqACpAKoAqgCrAKgArACtAK4ArgCvAKwAsACxALIAsgCzALAA"),
-"material": SubResource("StandardMaterial3D_jpcx1"),
+"material": ExtResource("1_ldeor"),
 "name": "Brown",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -88,7 +73,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgADAAAAAwACAAgACAAJAAMABgAFAAQABAAHAAYACgALAAwADAANAAoADgAPABAAEAARAA4AEgATABQAFAAVABIA"),
 "lods": [0.19096622, PackedByteArray("AAABAAIAAgADAAAAAwACAAQABAAFAAMABgAFAAQABAAHAAYA")],
-"material": SubResource("StandardMaterial3D_4ff3q"),
+"material": ExtResource("2_a2x81"),
 "name": "Fence",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

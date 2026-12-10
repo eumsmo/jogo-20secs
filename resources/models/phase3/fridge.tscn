@@ -2,26 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://beslcbjek2pc0" path="res://resources/models/phase3/fridge_door.tscn" id="1_lnppt"]
 [ext_resource type="Material" uid="uid://b5phwkultvryt" path="res://resources/materials/Ceil.tres" id="1_m4jxs"]
+[ext_resource type="Material" uid="uid://bob01msc51w1j" path="res://resources/materials/Blue.tres" id="1_rntj2"]
+[ext_resource type="Material" uid="uid://cdj1opmtoccxq" path="res://resources/materials/Grey.tres" id="2_eu0ap"]
 [ext_resource type="Texture2D" uid="uid://bgyywk6y58kt3" path="res://resources/sprites/arrow.png" id="3_bgfkb"]
 [ext_resource type="Material" uid="uid://c2pw4dy1xjum5" path="res://resources/materials/Fence.tres" id="4_t5tir"]
 [ext_resource type="Material" uid="uid://fxtilcw5bsx8" path="res://resources/materials/DarkBlue.tres" id="5_snun4"]
 [ext_resource type="Material" uid="uid://k0oggbccmtay" path="res://resources/materials/vfx/glow.tres" id="6_s7vch"]
 [ext_resource type="Material" uid="uid://r3be81or5n6t" path="res://resources/materials/Yellow.tres" id="6_w43gn"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygp4x"]
-resource_name = "Blue"
-cull_mode = 2
-albedo_color = Color(0.1137255, 0.16862746, 0.3254902, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnsmg"]
-resource_name = "Grey"
-cull_mode = 2
-albedo_color = Color(0.76078445, 0.7647061, 0.78039235, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbljn"]
-resource_name = "Fence"
-cull_mode = 2
-albedo_color = Color(0.3725491, 0.34117657, 0.30980396, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_gqpvj"]
 _surfaces = [{
@@ -66,7 +53,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 150,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADAAPAA0AEAAPAAwAEAARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJgAlACIAJgAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAvACwAMAAxAC8AMgAzADQAMgA1ADMANgA1ADIANgA3ADUAOAA5ADoAOAA7ADkAPAA7ADgAPAA9ADsAPgA/AEAAPgBBAD8AQgBDAEQAQgBFAEMARgBFAEIARgBHAEUASABJAEoASABLAEkATABNAE4ATABPAE0ATgBNAFAATgBQAFEAUgBTAFQAUgBVAFMAVgBVAFIAVgBXAFUA"),
-"material": SubResource("StandardMaterial3D_ygp4x"),
+"material": ExtResource("1_rntj2"),
 "name": "Blue",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -78,7 +65,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 348,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkACgAJAAwACgAMAA0ADgAPABAAEAARABIAEAATABEAEAAUABMAEAAPABQAFQAUAA8AFQAWABQAFQAPABcAGAAXAA8AGAAZABcAFAAWABoAFAAaABsAGwAaABwAGwAcAB0AGgAeAB8AIAAfAB4AGgAfACEAIgAfACAAIwAhAB8AIgAjAB8AIwAkACEAIgAlACMAJgAnACgAJgApACcAJwAqACgAKwAoACoAKgAsACsAKgAtACwALQAqAC4AJwAuACoALQAuAC8ALwAuADAAMAAuACcAMAAnADEAMAAxADIAMwAxADQAMwA1ADEAMAAyADYAMgA3ADYAMgA4ADcANwA5ADYANwA6ADkANgA5ADsAPAA2ADsAPQA+AD8APQBAAD4AQQBCAEMAQQBEAEIARQBGAEcARQBIAEYASQBKAEsASQBMAEoATQBOAE8ATQBQAE4AUQBSAFMAUQBUAFIAVQBWAFcAVQBYAFYAWQBaAFsAWQBcAFoAXQBeAF8AXQBgAF4AYQBiAGMAYQBkAGIAZQBmAGcAZQBoAGYAaQBqAGsAaQBsAGoAbQBuAG8AbQBwAG4AcQByAHMAcQB0AHIAdQB2AHcAdwB2AHgAdQB5AHYAdwB4AHoAewB5AHUAegB4AHwAewB8AHkAegB8AHsAfQB+AH8AfQCAAH4AgQCCAIMAgQCEAIIAhQCGAIcAhQCIAIYAiQCKAIsAiQCMAIoAjQCOAI8AjQCQAI4AkQCSAJMAkQCUAJIAlQCWAJcAlQCYAJYAmQCaAJsAmQCcAJoAnQCeAJ8AnQCgAJ4AoQCiAKMAoQCkAKIApQCmAKcApQCoAKYAqQCqAKsAqQCsAKoArQCuAK8ArQCwAK4AsQCyALMAsQC0ALIA"),
-"material": SubResource("StandardMaterial3D_mnsmg"),
+"material": ExtResource("2_eu0ap"),
 "name": "Grey",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -91,7 +78,7 @@ _surfaces = [{
 "index_count": 420,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUAUQAHAAgAUQAJAAcADQAOAA8ADQAQAA4AEQASABMAEQAUABIAFQAWABcAFQAYABYAGQAaABsAGQBSABoAHgAfACAAHgAhAB8AIAAiAB4AIAAjACIAUwAlACYAUwAkACUAJwBTACYAJwAmACgAKQAqACsAKQAsACoALwAwADEALwAyADAACgAGAAwACgALAAYAVAAcAFUAVAAdABwAMwA0ADUAMwA2ADQANwA4ADkAOgA7ADwAPQA+AD8APQBAAD4AQQBCAEMAQQBEAEIARQBGAEcARQBIAEYASQBKAEsASQBMAEoAVgAtAC4AVgBXAC0ATQBOAE8ATQBQAE4AWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABhAGIAYABjAGEAZABlAGYAZABnAGUAaABpAGoAaABrAGkAbABoAGoAbABqAG0AbgBoAGwAbgBvAGgAbwBrAGgAbwBwAGsAcQByAHMAcQB0AHIAdQB2AHcAdQB4AHYAeQB6AHsAeQB8AHoAfQB+AH8AfQCAAH4AgQCCAIMAgQCEAIIAhQCGAIcAhQCIAIYAiQCKAIsAiQCMAIoAjQCOAI8AjQCQAI4AkQCSAJMAkQCUAJIAlQCRAJMAlQCTAJYAlwCRAJUAlwCYAJEAmACUAJEAmACZAJQAmgCbAJwAmgCdAJsAngCfAKAAngChAJ8AogCjAKQAogClAKMApgCnAKgApgCpAKcAqgCrAKwAqgCtAKsArgCvALAArgCxAK8AsgCzALQAsgC1ALMAtgC3ALgAtgC5ALcAugC7ALwAugC9ALsAvgC6ALwAvgC8AL8AwAC6AL4AwADBALoAwQC9ALoAwQDCAL0AwwDEAMUAwwDGAMQAxwDIAMkAxwDKAMgAywDMAM0AywDOAMwAzwDQANEAzwDSANAA0wDUANUA0wDWANQA1wDYANkA1wDaANgA2wDcAN0A2wDeANwA3wDgAOEA3wDiAOAA4wDkAOUA4wDmAOQA5wDjAOUA5wDlAOgA6QDjAOcA6QDqAOMA6gDmAOMA6gDrAOYA7ADtAO4A7ADvAO0A8ADxAPIA8ADzAPEA9AD1APYA9AD3APUA+AD5APoA+AD7APkA"),
 "lods": [0.07727373, PackedByteArray("AAABAAIAAwAEAAUABgAHAAgABgAJAAcACgALAAYACgAGAAwADQAOAA8ADQAQAA4AEQASABMAEQAUABIAFQAWABcAFQAYABYAGQAaABsAGQAcABoAGQAdABwAHgAfACAAHgAhAB8AIAAiAB4AIAAjACIAJAAlACYAJwAkACYAJwAmACgAKQAqACsAKQAsACoAKwAqAC0AKwAtAC4ALwAwADEALwAyADAAMwA0ADUAMwA2ADQANwA4ADkAOgA7ADwAPQA+AD8APQBAAD4AQQBCAEMAQQBEAEIARQBGAEcARQBIAEYASQBKAEsASQBMAEoATQBOAE8ATQBQAE4A")],
-"material": SubResource("StandardMaterial3D_cbljn"),
+"material": ExtResource("4_t5tir"),
 "name": "Fence",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -133,17 +120,11 @@ surface_material_override/0 = ExtResource("1_m4jxs")
 
 [node name="FridgeDoor" parent="." unique_id=1647078435 instance=ExtResource("1_lnppt")]
 
-[node name="FridgeDoor" parent="FridgeDoor" index="0" unique_id=1449999151]
-surface_material_override/0 = ExtResource("1_m4jxs")
-
 [node name="Open" type="Node3D" parent="." unique_id=1896073644]
 visible = false
 
 [node name="FridgeDoor" parent="Open" unique_id=482956753 instance=ExtResource("1_lnppt")]
 transform = Transform3D(0.48372045, 0, 0.87522256, 0, 1, 0, -0.87522256, 0, 0.48372045, 0.76709914, 0, 0.06585914)
-
-[node name="FridgeDoor" parent="Open/FridgeDoor" index="0" unique_id=1449999151]
-surface_material_override/0 = ExtResource("1_m4jxs")
 
 [node name="Inside" type="Node3D" parent="Open" unique_id=1447338883]
 

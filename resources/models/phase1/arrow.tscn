@@ -1,14 +1,7 @@
 [gd_scene format=4 uid="uid://c2r1o6tdvi2f5"]
 
 [ext_resource type="Material" uid="uid://b5w06tpd4x7h3" path="res://resources/materials/vfx/CompleteBlack.tres" id="1_pykfv"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aekex"]
-resource_name = "Black"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0, 0, 0, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
+[ext_resource type="Material" uid="uid://iuxm21dlfxvs" path="res://resources/materials/Black.tres" id="2_8b2th"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mbu1w"]
 _surfaces = [{
@@ -32,7 +25,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAADAAIAAgAFAAQABgAHAAgACAAJAAYACgAJAAgACAALAAoA"),
-"material": SubResource("StandardMaterial3D_aekex"),
+"material": ExtResource("2_8b2th"),
 "name": "Black",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

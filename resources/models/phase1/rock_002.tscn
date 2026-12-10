@@ -1,14 +1,7 @@
 [gd_scene format=4 uid="uid://wyai1bnir2iv"]
 
 [ext_resource type="Material" uid="uid://c2pw4dy1xjum5" path="res://resources/materials/Fence.tres" id="1_37qep"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8g6gc"]
-resource_name = "Grey"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.76078445, 0.7647061, 0.78039235, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
+[ext_resource type="Material" uid="uid://cdj1opmtoccxq" path="res://resources/materials/Grey.tres" id="2_s2su5"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_komyj"]
 _surfaces = [{
@@ -32,7 +25,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwAMAAxADIAMgAzADAANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwAQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwA"),
-"material": SubResource("StandardMaterial3D_8g6gc"),
+"material": ExtResource("2_s2su5"),
 "name": "Grey",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

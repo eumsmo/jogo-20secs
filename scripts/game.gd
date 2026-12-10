@@ -14,6 +14,7 @@ var current_level_scene: Phase
 @export var scenes: ScenesController
 @export var pattern: InGamePatternListener
 @export var inventory: Inventory
+@export var interactor: InteractablesController
 
 enum Direction { UP, LEFT, DOWN, RIGHT, UP_LEFT, UP_RIGHT, DOWN_LEFT, DOWN_RIGHT }
 

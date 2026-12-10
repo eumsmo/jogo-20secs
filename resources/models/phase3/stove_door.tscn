@@ -1,19 +1,8 @@
 [gd_scene format=4 uid="uid://bwbj45lhsc88v"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghs4e"]
-resource_name = "Ceil"
-cull_mode = 2
-albedo_color = Color(0.4941177, 0.14509806, 0.3254902, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50v8x"]
-resource_name = "Black"
-cull_mode = 2
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbljn"]
-resource_name = "Fence"
-cull_mode = 2
-albedo_color = Color(0.3725491, 0.34117657, 0.30980396, 1)
+[ext_resource type="Material" uid="uid://b5phwkultvryt" path="res://resources/materials/Ceil.tres" id="1_oni0s"]
+[ext_resource type="Material" uid="uid://iuxm21dlfxvs" path="res://resources/materials/Black.tres" id="2_f4s38"]
+[ext_resource type="Material" uid="uid://c2pw4dy1xjum5" path="res://resources/materials/Fence.tres" id="3_e3ckd"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xca3k"]
 _surfaces = [{
@@ -58,7 +47,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 60,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
-"material": SubResource("StandardMaterial3D_ghs4e"),
+"material": ExtResource("1_oni0s"),
 "name": "Ceil",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -71,7 +60,7 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
 "lods": [0.032636248, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A")],
-"material": SubResource("StandardMaterial3D_50v8x"),
+"material": ExtResource("2_f4s38"),
 "name": "Black",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -83,7 +72,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAALAAgADAANAAsADgANAAwADgAPAA0AEAAPAA4AEAARAA8AEgARABAAEgATABEAFAAVABYAFAAXABUAGAAXABQAGAAZABcAGgAZABgAGgAbABkAHAAbABoAHAAdABsAHgAdABwAHgAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQgBBAEMAQABEAEEAQgBDAEUARgBEAEAARQBDAEcARgBHAEQARQBHAEYASABJAEoASgBJAEsASABMAEkASgBLAE0ATgBMAEgATQBLAE8ATgBPAEwATQBPAE4AUABRAFIAUABTAFEAVABVAFYAVABXAFUA"),
-"material": SubResource("StandardMaterial3D_cbljn"),
+"material": ExtResource("3_e3ckd"),
 "name": "Fence",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

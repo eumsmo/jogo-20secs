@@ -3,30 +3,8 @@
 [ext_resource type="Script" uid="uid://khrw55sqb8e" path="res://scripts/lightbulb_on_off.gd" id="1_vvba3"]
 [ext_resource type="Material" uid="uid://blcn3eu014pkg" path="res://resources/materials/vfx/water/DarkBlue_Water.tres" id="2_m86mi"]
 [ext_resource type="Material" uid="uid://r3be81or5n6t" path="res://resources/materials/Yellow.tres" id="3_2aao2"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ff3q"]
-resource_name = "Fence"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.3725491, 0.34117657, 0.30980396, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpcx1"]
-resource_name = "Brown"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.6705884, 0.3215687, 0.21176474, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3eluu"]
-resource_name = "Yellow"
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.9254904, 0.15294117, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
+[ext_resource type="Material" uid="uid://c2pw4dy1xjum5" path="res://resources/materials/Fence.tres" id="4_242jq"]
+[ext_resource type="Material" uid="uid://dcp258ghdupuw" path="res://resources/materials/Brown.tres" id="5_4r7fm"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_adn82"]
 _surfaces = [{
@@ -71,7 +49,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 192,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwAMAAxADIAMgAzADAANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwAQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwAYABhAGIAYgBjAGAAZABlAGYAZgBnAGQAaABpAGoAagBrAGgAbABtAG4AbgBvAGwAcABxAHIAcgBzAHAAdAB1AHYAdgB3AHQAeAB5AHoAegB7AHgAfAB9AH4AfgB/AHwA"),
-"material": SubResource("StandardMaterial3D_4ff3q"),
+"material": ExtResource("4_242jq"),
 "name": "Fence",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -83,7 +61,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 48,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwA"),
-"material": SubResource("StandardMaterial3D_jpcx1"),
+"material": ExtResource("5_4r7fm"),
 "name": "Brown",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -96,7 +74,7 @@ _surfaces = [{
 "index_count": 384,
 "index_data": PackedByteArray("gAAdAB4AHgCBAIAAggACAAAAAACDAIIAhACFAAoACgALAIQAhgANAA4ADgCHAIYAiAARABIAEgCJAIgAigCLAAYABgAEAIoAjACNABYAFgAXAIwAjgAZABoAGgCPAI4AkACRAJIAkgCTAJAAlACVAJYAlgCXAJQAmACZAJoAmgCbAJgAnACdAJ4AngCfAJwAoAChAKIAogCjAKAApAClAKYApgCnAKQAqACpAKoAqgCrAKgArACtAK4ArgCvAKwAHACwALEAsQAfABwAAwCyALMAswABAAMACQC0ALUAtQAIAAkADwAMALYAtgC3AA8AEAC4ALkAuQATABAABwAFALoAugC7AAcAFAAVALwAvAC9ABQAGwAYAL4AvgC/ABsAwADBAD4APgA/AMAAwgDDACIAIgAgAMIAKADEAMUAxQArACgAxgDHAC4ALgAvAMYAyADJADIAMgAzAMgAJADKAMsAywAmACQANADMAM0AzQA3ADQAzgDPADoAOgA7AM4A0ADRANIA0gDTANAA1ADVANYA1gDXANQA2ADZANoA2gDbANgA3ADdAN4A3gDfANwA4ADhAOIA4gDjAOAA5ADlAOYA5gDnAOQA6ADpAOoA6gDrAOgA7ADtAO4A7gDvAOwAPAA9APAA8ADxADwAIwAhAPIA8gDzACMAKQAqAPQA9AD1ACkA9gAsAC0ALQD3APYA+AAwADEAMQD5APgAJQAnAPoA+gD7ACUA/AA1ADYANgD9APwA/gA4ADkAOQD/AP4AQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwAYABhAGIAYgBjAGAAZABlAGYAZgBnAGQAaABpAGoAagBrAGgAbABtAG4AbgBvAGwAcABxAHIAcgBzAHAAdAB1AHYAdgB3AHQAeAB5AHoAegB7AHgAfAB9AH4AfgB/AHwA"),
 "lods": [0.03250825, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAEAAcACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIAAjACEAJAAlACYAJwAmACUAKAApACoAKgArACgALAAtAC4ALgAvACwAMAAxADIAMgAzADAANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwAQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwAYABhAGIAYgBjAGAAZABlAGYAZgBnAGQAaABpAGoAagBrAGgAbABtAG4AbgBvAGwAcABxAHIAcgBzAHAAdAB1AHYAdgB3AHQAeAB5AHoAegB7AHgAfAB9AH4AfgB/AHwA")],
-"material": SubResource("StandardMaterial3D_3eluu"),
+"material": ExtResource("3_2aao2"),
 "name": "Yellow",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

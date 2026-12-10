@@ -1,11 +1,7 @@
 [gd_scene format=4 uid="uid://slxkdyrw3jpa"]
 
 [ext_resource type="Material" uid="uid://k0oggbccmtay" path="res://resources/materials/vfx/glow.tres" id="1_jdubk"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygp4x"]
-resource_name = "Blue"
-cull_mode = 2
-albedo_color = Color(0.1137255, 0.16862746, 0.3254902, 1)
+[ext_resource type="Material" uid="uid://bob01msc51w1j" path="res://resources/materials/Blue.tres" id="2_8pd3k"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p858c"]
 _surfaces = [{
@@ -29,7 +25,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAHAAQACAAJAAcACgALAAwACgANAAsADgAPABAADgARAA8AEgARAA4AEgATABEAFAAVABYAFAAXABUAGAAUABYAGAAWABkAGgAbABwAGgAdABsAHgAaABwAHgAcAB8AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUA"),
-"material": SubResource("StandardMaterial3D_ygp4x"),
+"material": ExtResource("2_8pd3k"),
 "name": "Blue",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

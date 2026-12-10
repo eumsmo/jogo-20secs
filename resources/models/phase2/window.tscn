@@ -1,20 +1,7 @@
 [gd_scene format=4 uid="uid://c7umki4syhlmd"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpcx1"]
-resource_name = "Brown"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.6705884, 0.3215687, 0.21176474, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ibkm"]
-resource_name = "Blue"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.1137255, 0.16862746, 0.3254902, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
+[ext_resource type="Material" uid="uid://dcp258ghdupuw" path="res://resources/materials/Brown.tres" id="1_2q7rr"]
+[ext_resource type="Material" uid="uid://bob01msc51w1j" path="res://resources/materials/Blue.tres" id="2_pt54j"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_esfk7"]
 _surfaces = [{
@@ -48,7 +35,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 360,
 "index_data": PackedByteArray("AAABAAIAAgADAAAAAAADAAQABAAFAAAABgAHAAgACAAJAAYACgALAAwADAANAAoACgANAA4ADgAPAAoAEAARABIAEgATABAAEAATABQAFAAVABAAFgAXABgAGAAZABYAGgAbABwAHAAdABoAHgAfACAAIAAhAB4AIgAjACQAJAAlACIAJgAnACgAKAApACYAKgArACwALAAtACoAKgAtAC4ALgAvACoAMAAxADIAMgAzADAANAA1ADYANgA3ADQANAA3ADgAOAA5ADQAOgA7ADwAPAA9ADoAOgA9AD4APgA/ADoAQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABLAEoASgBNAEwATgBPAFAAUABRAE4AUgBTAFQAVABVAFIAVgBXAFIAUgBYAFYAWQBaAFsAWwBcAFkAXQBeAF8AXwBgAF0AXQBhAGIAYgBjAF0AZABlAGYAZgBnAGQAZABoAGkAaQBqAGQAawBsAG0AbQBuAGsAbwBwAHEAcQByAG8AcwB0AHUAdQB2AHMAdwB4AHMAcwB5AHcAegB7AHwAfAB9AHoAfgB/AIAAgACBAH4AggCDAIQAhACFAIIAhgCHAIgAiACJAIYAigCLAIwAjACNAIoAjgCPAJAAkACRAI4AkgCTAJQAlACVAJIAlgCXAJgAmACZAJYAmgCbAJwAnACdAJoAngCfAKAAoAChAJ4AogCjAKQApAClAKIApgCnAKgAqACpAKYAqgCrAKwArACtAKoArgCvALAAsACxAK4AsgCzALQAtAC1ALIAtgC3ALgAuAC5ALYAugC7ALwAvAC9ALoAvgC/AMAAwADBAL4AwgDDAMQAxADFAMIAxgDHAMgAyADJAMYAygDLAMwAzADNAMoAzgDPANAA0ADRAM4A0gDTANQA1ADVANIA1gDXANgA2ADZANYA2gDbANwA3ADdANoA"),
-"material": SubResource("StandardMaterial3D_jpcx1"),
+"material": ExtResource("1_2q7rr"),
 "name": "Brown",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -60,7 +47,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwA"),
-"material": SubResource("StandardMaterial3D_7ibkm"),
+"material": ExtResource("2_pt54j"),
 "name": "Blue",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

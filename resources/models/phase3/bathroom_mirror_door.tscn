@@ -1,14 +1,7 @@
 [gd_scene format=4 uid="uid://p2hc6py72uul"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnsmg"]
-resource_name = "Grey"
-cull_mode = 2
-albedo_color = Color(0.76078445, 0.7647061, 0.78039235, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygp4x"]
-resource_name = "Blue"
-cull_mode = 2
-albedo_color = Color(0.1137255, 0.16862746, 0.3254902, 1)
+[ext_resource type="Material" uid="uid://cdj1opmtoccxq" path="res://resources/materials/Grey.tres" id="1_kvha6"]
+[ext_resource type="Material" uid="uid://fxtilcw5bsx8" path="res://resources/materials/DarkBlue.tres" id="2_n3j1y"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_76tko"]
 _surfaces = [{
@@ -42,7 +35,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 78,
 "index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEAAgADAAUABgAEAAAABQADAAcABgAHAAQABQAHAAYACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkA"),
-"material": SubResource("StandardMaterial3D_mnsmg"),
+"material": ExtResource("1_kvha6"),
 "name": "Grey",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -54,7 +47,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 30,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
-"material": SubResource("StandardMaterial3D_ygp4x"),
+"material": ExtResource("2_n3j1y"),
 "name": "Blue",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

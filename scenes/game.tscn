@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://bf3yaus42rxcw" path="res://scenes/components/arrows/left_arrow.tscn" id="22_bhx41"]
 [ext_resource type="PackedScene" uid="uid://dpcb80nty0wh5" path="res://scenes/components/arrows/up_arrow.tscn" id="23_qnb83"]
 [ext_resource type="Script" uid="uid://d1wrce0jmw64" path="res://scripts/inventory/inventory.gd" id="23_sgl2t"]
+[ext_resource type="Script" uid="uid://c33d40wm0miai" path="res://scripts/interact/interactables_controller.gd" id="27_05nbr"]
 [ext_resource type="Script" uid="uid://dfypdbfyuueh6" path="res://scripts/ui/inventory_visualizer.gd" id="28_suyxu"]
 [ext_resource type="PackedScene" uid="uid://bhqxoqgpw50xc" path="res://scenes/components/item_visualizer.tscn" id="28_sww3w"]
 [ext_resource type="Script" uid="uid://chfw4xlhoftat" path="res://scripts/flash_controller.gd" id="30_7025r"]
@@ -212,7 +213,7 @@ func _ready() -> void:
 	GrandTimer.instance.on_progress.connect(func(progress): value = progress)
 "
 
-[node name="Game" type="Node3D" unique_id=736994712 node_paths=PackedStringArray("level_scene_relation", "scenes", "pattern", "inventory")]
+[node name="Game" type="Node3D" unique_id=736994712 node_paths=PackedStringArray("level_scene_relation", "scenes", "pattern", "inventory", "interactor")]
 script = ExtResource("1_kvuet")
 first_level = ExtResource("3_ms3bu")
 level_scene_relation = {
@@ -230,6 +231,7 @@ ExtResource("11_nepv3"): NodePath("Scenario/PhaseHolder/Nowhere")
 scenes = NodePath("Controllers/ScenesController")
 pattern = NodePath("Controllers/PatternListener")
 inventory = NodePath("Controllers/Inventory")
+interactor = NodePath("Controllers/Interactor")
 
 [node name="Scenario" type="Node3D" parent="." unique_id=94932498]
 
@@ -303,11 +305,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -57, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1671971559]
 transform = Transform3D(0.7592584, -0.38800454, 0.52247405, -0.65078926, -0.4526745, 0.6095565, 0, -0.8028314, -0.5962061, 0, 22.562386, 0)
+light_bake_mode = 1
 light_cull_mask = 4294967263
 
 [node name="Controllers" type="Node" parent="." unique_id=1764606838]
 
 [node name="Interactor" type="Node" parent="Controllers" unique_id=857312935]
+script = ExtResource("27_05nbr")
 
 [node name="ScenesController" type="Node" parent="Controllers" unique_id=347412977]
 script = ExtResource("14_trtic")

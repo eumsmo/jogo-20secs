@@ -1,14 +1,7 @@
 [gd_scene format=4 uid="uid://dy7yxpad8jomd"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwfr2"]
-resource_name = "DarkGreen"
-cull_mode = 2
-albedo_color = Color(0, 0.5294118, 0.3176471, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skg6d"]
-resource_name = "Brown"
-cull_mode = 2
-albedo_color = Color(0.6705884, 0.3215687, 0.21176474, 1)
+[ext_resource type="Material" uid="uid://dh82cauvf2kbi" path="res://resources/materials/DarkGreen.tres" id="1_q3aam"]
+[ext_resource type="Material" uid="uid://dcp258ghdupuw" path="res://resources/materials/Brown.tres" id="2_rl27f"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_yd1kp"]
 _surfaces = [{
@@ -42,7 +35,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMgAxADMAMAA0ADEAMgAzADUANgA0ADAANQAzADcANgA4ADQANQA3ADkAOgA4ADYAOQA3ADsAOgA8ADgAOQA7AD0APgA8ADoAPQA7AD8APgA/ADwAPQA/AD4AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkATABNAE4ATABPAE0AUABRAFIAUABTAFEAVABVAFYAVABXAFUAWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABhAGIAYABjAGEAZABgAGIAZABiAGUAZgBgAGQAZgBnAGAAZwBjAGAAZwBoAGMAaQBqAGsAaQBsAGoAbQBuAG8AbQBwAG4AcQByAHMAcQB0AHIAdQB2AHcAdQB4AHYA"),
-"material": SubResource("StandardMaterial3D_hwfr2"),
+"material": ExtResource("1_q3aam"),
 "name": "DarkGreen",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -54,7 +47,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAQABIAFAASABUAFgAQABQAFgAXABAAFwATABAAFwAYABMAGQAaABsAGQAcABoAHQAeAB8AHQAgAB4AIQAiACMAIQAkACIAJQAmACcAJQAoACYA"),
-"material": SubResource("StandardMaterial3D_skg6d"),
+"material": ExtResource("2_rl27f"),
 "name": "Brown",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

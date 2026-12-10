@@ -1,9 +1,6 @@
 [gd_scene format=4 uid="uid://ddgeygsriykj2"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rtrn5"]
-resource_name = "Yellow"
-cull_mode = 2
-albedo_color = Color(1, 0.9254904, 0.15294117, 1)
+[ext_resource type="Material" uid="uid://r3be81or5n6t" path="res://resources/materials/Yellow.tres" id="1_o848q"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xbcnr"]
 _surfaces = [{
@@ -27,7 +24,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0A"),
-"material": SubResource("StandardMaterial3D_rtrn5"),
+"material": ExtResource("1_o848q"),
 "name": "Yellow",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

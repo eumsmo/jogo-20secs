@@ -1,16 +1,8 @@
 [gd_scene format=4 uid="uid://bnhld3f70y5v0"]
 
+[ext_resource type="Material" uid="uid://b5phwkultvryt" path="res://resources/materials/Ceil.tres" id="1_c6eyg"]
 [ext_resource type="Material" uid="uid://k0oggbccmtay" path="res://resources/materials/vfx/glow.tres" id="1_igl6i"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghs4e"]
-resource_name = "Ceil"
-cull_mode = 2
-albedo_color = Color(0.4941177, 0.14509806, 0.3254902, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50v8x"]
-resource_name = "Black"
-cull_mode = 2
-albedo_color = Color(0, 0, 0, 1)
+[ext_resource type="Material" uid="uid://iuxm21dlfxvs" path="res://resources/materials/Black.tres" id="2_f1cdv"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4g1mt"]
 _surfaces = [{
@@ -44,7 +36,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 240,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAQABIAFAASABUAFgAQABQAFgAXABAAFwATABAAFwAYABMAGQAaABsAGQAcABoAHQAeAB8AHQAgAB4AIQAiACMAIQAkACIAJQAmACcAJQAoACYAKQAqACsAKwAqACwAKQAtACoAKwAsAC4ALwAtACkALgAsADAALwAxAC0ALgAwADIAMwAxAC8AMgAwADQAMwA1ADEAMgA0ADYANwA1ADMANgA0ADgANwA4ADUANgA4ADcAOQA6ADsAOQA8ADoAPQA+AD8APQBAAD4AQQA9AD8AQQA/AEIAQwA9AEEAQwBEAD0ARABAAD0ARABFAEAARgBHAEgARgBJAEcASgBLAEwASgBNAEsATgBPAFAATgBRAE8AUgBTAFQAUgBVAFMAVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8AcgBzAHQAcgB1AHMAdgB3AHgAdgB5AHcAegB7AHwAegB9AHsAfgB/AIAAfgCBAH8A"),
-"material": SubResource("StandardMaterial3D_ghs4e"),
+"material": ExtResource("1_c6eyg"),
 "name": "Ceil",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -56,7 +48,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEgARABMAEAAUABEAEgATABUAFgAUABAAFQATABcAFgAYABQAFQAXABkAGgAYABYAGQAXABsAGgAcABgAGQAbAB0AHgAcABoAHQAbAB8AHgAfABwAHQAfAB4AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkATABNAE4ATABPAE0A"),
-"material": SubResource("StandardMaterial3D_50v8x"),
+"material": ExtResource("2_f1cdv"),
 "name": "Black",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

@@ -7,9 +7,12 @@
 [node name="chest" parent="." unique_id=546841921 instance=ExtResource("1_hq8cl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3599777, 0, 0)
 
-[node name="Skeleton3D" parent="chest/Chest" parent_id_path=PackedInt32Array(546841921, 2133845557) index="0" unique_id=507044364]
+[node name="Skeleton3D" parent="chest/Chest" parent_id_path=PackedInt32Array(546841921, 1368343211) index="0" unique_id=502810380]
 bones/1/position = Vector3(-0.0058918516, 0.012552833, 3.6477446e-05)
 bones/1/rotation = Quaternion(8.514717e-08, 8.7490825e-08, -0.6974432, 0.7166401)
 bones/1/scale = Vector3(1, 1, 1)
+
+[node name="ChestMesh" parent="chest/Chest/Skeleton3D" index="0" unique_id=1622016736]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, -1.4210855e-14, 0, 1.4210855e-14, 1.0000001, 0, 0, 0)
 
 [editable path="chest"]

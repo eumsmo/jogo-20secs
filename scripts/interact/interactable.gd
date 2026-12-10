@@ -12,7 +12,7 @@ func _ready() -> void:
 	mouse_entered.connect(hovered)
 	mouse_exited.connect(unhovered)
 
-func event_handle(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func event_handle(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.is_pressed():
 			clicked()
@@ -25,19 +25,17 @@ func can_interact() -> bool:
 	return true
 
 func hovered():
-	if auto_change_cursor and can_interact():
-		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	Game.instance.interactor.add_under_mouse(self)
 	
 	on_hover.emit()
 
 func unhovered():
-	if auto_change_cursor:
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	Game.instance.interactor.remove_under_mouse(self)
 	
 	on_unhover.emit()
 
 func _exit_tree() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	Game.instance.interactor.remove_under_mouse(self)
 
 func disable_interactable():
 	input_ray_pickable = false

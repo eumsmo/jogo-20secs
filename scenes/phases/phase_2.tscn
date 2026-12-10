@@ -52,6 +52,8 @@
 [ext_resource type="Material" uid="uid://iuxm21dlfxvs" path="res://resources/materials/Black.tres" id="43_tseh4"]
 [ext_resource type="PackedScene" uid="uid://bkahuymasj6c0" path="res://resources/models/phase1/gate.tscn" id="44_0w4xh"]
 [ext_resource type="PackedScene" uid="uid://dakb4ontcxv2u" path="res://resources/models/phase1/lock.tscn" id="45_vbq77"]
+[ext_resource type="PackedScene" uid="uid://bqjawtl2pghnr" path="res://resources/models/phase3/wall_portrait_clear.tscn" id="53_5w46j"]
+[ext_resource type="Texture2D" uid="uid://bngmsemmt6mk5" path="res://resources/sprites/itens/fishing.png" id="54_6qr28"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rm0al"]
 size = Vector3(2, 2, 2)
@@ -306,7 +308,6 @@ transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92
 
 [node name="Camera3D" parent="Levels/Scene5/CameraStand" index="0" unique_id=1331824599]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.3768747, 0)
-current = true
 
 [node name="ChangeSceneInteractable" parent="Levels/Scene5/CameraStand/Camera3D" index="0" unique_id=452113428 node_paths=PackedStringArray("scene")]
 transform = Transform3D(0.9118781, 0, -0.41046098, 0, 1, 0, 0.41046098, 0, 0.9118781, -0.6618233, -0.37687397, -0.5437504)
@@ -684,7 +685,7 @@ is_enabled = false
 metadata/_custom_type_script = "uid://irap3h13rsfh"
 
 [node name="NextArea" type="Area3D" parent="Levels/Scene5" unique_id=207179490 node_paths=PackedStringArray("scene")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2854211, 1.725707, -0.7491013)
+transform = Transform3D(1, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 1, 2.0679903, 1.725707, -0.74910164)
 input_ray_pickable = false
 script = ExtResource("2_2ctl3")
 scene = NodePath("../../Scene6")
@@ -936,7 +937,7 @@ mesh = SubResource("BoxMesh_yf5fn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.90528, 2.351062, 4.4067893)
 
 [node name="Window2" parent="House" unique_id=171573511 instance=ExtResource("42_qfh04")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.90528, 2.351062, -2.069161)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.90528, 2.351062, -1.852845)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="House" unique_id=1188058791]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.375974, 1.9800539, 8.191967e-09)
@@ -951,6 +952,24 @@ transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -17.
 
 [node name="Lock2" parent="House" unique_id=42583008 instance=ExtResource("45_vbq77")]
 transform = Transform3D(-4.341402e-08, 5.0900124e-09, 1, 0.11644591, 0.993197, 0, -0.993197, 0.11644591, -4.371139e-08, -17.22952, 2.0024235, 17.199705)
+
+[node name="WallPortraitClear" parent="House" unique_id=472917611 instance=ExtResource("53_5w46j")]
+transform = Transform3D(0.20509394, -0.0679754, 0.9763789, 0.0028950414, 0.9976231, 0.0688463, -0.978738, -0.0112933, 0.20480323, -11.785707, 1.994317, -1.4701166)
+
+[node name="Sprite3D" type="Sprite3D" parent="House/WallPortraitClear" unique_id=830369999]
+transform = Transform3D(0.38039604, -0.46400312, 0, 0.46400312, 0.38039604, 0, 0, 0, 0.6, 0.023424625, 0.03752017, 0.078679085)
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("54_6qr28")
+
+[node name="Sprite3D" type="Sprite3D" parent="House/WallPortraitClear/Sprite3D" unique_id=1812227433]
+transform = Transform3D(0.9999999, -2.9802322e-08, 1.7763568e-15, 2.9802322e-08, 0.9999999, 3.5527137e-15, 0, 0, 0.99999994, 0.006336689, -0.0077291727, 0)
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("54_6qr28")
+
+[node name="Sprite3D2" type="Sprite3D" parent="House/WallPortraitClear" unique_id=162689258]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.15, 0.079)
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("26_glo5u")
 
 [connection signal="item_used" from="Levels/Scene3/Gate" to="Levels/Scene3/NextChapter" method="set_ray_pickable" binds= [true]]
 [connection signal="item_used" from="Levels/Scene3/Gate" to="House/Gate3/gate/AnimationPlayer" method="play" binds= ["Gate|Open"]]

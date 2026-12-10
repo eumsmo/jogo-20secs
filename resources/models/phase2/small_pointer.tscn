@@ -1,12 +1,6 @@
 [gd_scene format=4 uid="uid://cw6ivrhaykcuo"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4olkl"]
-resource_name = "Ceil"
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.4941177, 0.14509806, 0.3254902, 1)
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.0
+[ext_resource type="Material" uid="uid://b5phwkultvryt" path="res://resources/materials/Ceil.tres" id="1_j3p18"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p5yqe"]
 _surfaces = [{
@@ -30,7 +24,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAoACsAKwAtACwALgAvADAAMAAxAC4AMgAzADQANAA1ADIANgA3ADgAOAA3ADkAOAA6ADYANgA6ADsAOwA8ADYAOQA9ADgAPgA9ADkAOQA/AD4AQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQA"),
-"material": SubResource("StandardMaterial3D_4olkl"),
+"material": ExtResource("1_j3p18"),
 "name": "Ceil",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

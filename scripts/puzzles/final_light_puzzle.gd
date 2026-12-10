@@ -27,8 +27,6 @@ func generate_pattern():
 	scene_pattern.pattern = pattern
 	#print("LIGHT: ", pattern.map(func(x): return Game.Direction.find_key(x)))
 	
-	var distribution: Array[String]
-	
 	var base: Array[Game.Direction] = [ Game.Direction.UP,Game.Direction.RIGHT,Game.Direction.DOWN,Game.Direction.LEFT ]
 	var dir: Game.Direction = base.pick_random()
 	

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dre8fjd88ypx0" path="res://resources/sprites/map/map_detail.png" id="9_ho56g"]
 [ext_resource type="Material" uid="uid://cdj1opmtoccxq" path="res://resources/materials/Grey.tres" id="9_ofsq0"]
 [ext_resource type="Texture2D" uid="uid://dbavr532jn2v5" path="res://resources/sprites/circle_outline.png" id="10_epaei"]
+[ext_resource type="Texture2D" uid="uid://3mn3toy27vc1" path="res://resources/sprites/map/x.png" id="10_kifj5"]
 [ext_resource type="Script" uid="uid://c3g0o3cunkyuj" path="res://scripts/interact/interactables/use_item_interactable.gd" id="10_mayj3"]
 [ext_resource type="PackedScene" uid="uid://bbxd2px1e2tfj" path="res://resources/models/phase1/rock.tscn" id="11_x4bpc"]
 [ext_resource type="Script" uid="uid://dbinv34xc0tpr" path="res://scripts/interact/interactables/patterned.gd" id="12_5g1ak"]
@@ -44,7 +45,7 @@
 [ext_resource type="Script" uid="uid://dgdp541f5qyrh" path="res://scripts/win_progress.gd" id="39_i0w06"]
 [ext_resource type="Resource" uid="uid://5x8rv0jofcv7" path="res://resources/progress/phase1/credits.tres" id="40_ra3pq"]
 
-[sub_resource type="Environment" id="Environment_yf5fn"]
+[sub_resource type="Environment" id="Environment_vg0k6"]
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0, 0, 0, 1)
@@ -169,7 +170,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.64
 
 [node name="Camera3D" type="Camera3D" parent="Levels/Scene1/Player" unique_id=2142422517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3768747, 0)
-environment = SubResource("Environment_yf5fn")
+environment = SubResource("Environment_vg0k6")
 current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Scene1/Player" unique_id=623662226]
@@ -257,10 +258,7 @@ shape = SubResource("BoxShape3D_g4v7s")
 [node name="CameraStand" parent="Levels/Scene2" unique_id=1104328281 instance=ExtResource("4_ols1j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.987446, 0.9999995, -1.4201453)
 
-[node name="Camera3D" parent="Levels/Scene2/CameraStand" index="0" unique_id=1331824599]
-current = true
-
-[node name="ChangeSceneInteractable" parent="Levels/Scene2/CameraStand/Camera3D" index="0" unique_id=452113428 node_paths=PackedStringArray("scene")]
+[node name="ChangeSceneInteractable" parent="Levels/Scene2/CameraStand/Camera3D" parent_id_path=PackedInt32Array(1104328281, 1331824599) index="0" unique_id=452113428 node_paths=PackedStringArray("scene")]
 input_ray_pickable = false
 scene = NodePath("../../../../Scene1")
 
@@ -300,16 +298,32 @@ texture = ExtResource("6_mayj3")
 [node name="MapDetail" type="Sprite3D" parent="Levels/Scene2/Scenario/Map" unique_id=929449832]
 transform = Transform3D(1, 0, 0, -1.3322676e-15, 1, 1.110223e-15, 0, -8.881784e-16, 1, 0.8739929, -0.8004298, 0.23196411)
 visible = false
+render_priority = 1
 texture = ExtResource("9_ho56g")
 
-[node name="MapDetail" type="Sprite3D" parent="Levels/Scene2/Scenario/Map/MapDetail" unique_id=93787062]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 1.0156077, 0.7916187, 0.19036226)
+[node name="CircleDetails2" type="Sprite3D" parent="Levels/Scene2/Scenario/Map/MapDetail" unique_id=1893475503]
+transform = Transform3D(0.7152877, -0.22552934, 0, 0.22552934, 0.7152877, 0, 0, 0, 0.75, 1.0156097, 0.78680944, 0.19038391)
 modulate = Color(0, 0, 0, 1)
+render_priority = 1
+texture = ExtResource("10_kifj5")
+
+[node name="MapDetail" type="Sprite3D" parent="Levels/Scene2/Scenario/Map/MapDetail/CircleDetails2" unique_id=984225055]
+transform = Transform3D(1, 0, 0, -1.3322676e-15, 1, 1.5543122e-15, 0, -8.881784e-16, 1, 0, 0, 0)
+modulate = Color(0, 0, 0, 1)
+render_priority = 1
+texture = ExtResource("10_kifj5")
+
+[node name="CircleDetails" type="Sprite3D" parent="Levels/Scene2/Scenario/Map" unique_id=1109899278]
+transform = Transform3D(0.25, 7.771561e-16, 6.902533e-31, -7.771561e-16, 0.25, 2.220446e-16, 0, -2.220446e-16, 0.25, 1.8896027, -0.008810997, 0.42233276)
+visible = false
+modulate = Color(0, 0, 0, 1)
+render_priority = 1
 texture = ExtResource("10_epaei")
 
-[node name="MapDetail2" type="Sprite3D" parent="Levels/Scene2/Scenario/Map/MapDetail" unique_id=1109899278]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 1.0156077, 0.7916187, 0.19036226)
+[node name="MapDetail" type="Sprite3D" parent="Levels/Scene2/Scenario/Map/CircleDetails" unique_id=93787062]
+transform = Transform3D(1, 1.3322676e-15, 1.1832914e-30, -1.3322676e-15, 1, 8.881784e-16, 0, -8.881784e-16, 1, 0, 0, 0)
 modulate = Color(0, 0, 0, 1)
+render_priority = 1
 texture = ExtResource("10_epaei")
 
 [node name="Blocker" parent="Levels/Scene2" unique_id=809497401 instance=ExtResource("5_01web")]
@@ -326,7 +340,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26290894, 0, 1.3605014)
 script = ExtResource("1_r0mlc")
 camera = NodePath("CameraStand/Camera3D")
 on_scene_only = [NodePath("CameraStand/Camera3D/ChangeSceneInteractable")]
-scene_patterns = [NodePath("ScenePattern")]
+scene_patterns = [NodePath("ScenePattern"), NodePath("../../Scene14/ScenePattern")]
 child_of = NodePath("..")
 
 [node name="CameraStand" parent="Levels/Scene2/MapScene" unique_id=72479423 instance=ExtResource("4_ols1j")]
@@ -1442,7 +1456,7 @@ scene = NodePath("../../../..")
 [node name="Chest" parent="Levels/Scene13/ChestScene" unique_id=1430990470 instance=ExtResource("19_vg0k6")]
 transform = Transform3D(0.0352208, 0, -0.4987579, 0, 0.5, 0, 0.4987579, 0, 0.0352208, 0, 0, 0)
 
-[node name="ChestMesh" parent="Levels/Scene13/ChestScene/Chest/chest/Chest/Skeleton3D" parent_id_path=PackedInt32Array(1430990470, 546841921, 507044364) index="0" unique_id=2144824632]
+[node name="ChestMesh" parent="Levels/Scene13/ChestScene/Chest/chest/Chest/Skeleton3D" parent_id_path=PackedInt32Array(1430990470, 546841921, 502810380) index="0" unique_id=1622016736]
 transform = Transform3D(1, 0, 0, 5.9604645e-08, 1, -4.2632564e-14, 7.1054274e-15, 1.7763568e-15, 1.0000002, -0.0004425645, -0.0003682971, 0.0025534637)
 
 [node name="Lock" parent="Levels/Scene13/ChestScene/Chest" unique_id=42583008 instance=ExtResource("20_22o04")]
@@ -2211,7 +2225,7 @@ marker = ExtResource("40_ra3pq")
 [node name="Gate" parent="." unique_id=462562098 instance=ExtResource("26_er8fm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35007334, 0.014947891, -0.0078115463)
 
-[node name="Skeleton3D" parent="Gate/gate/Gate" parent_id_path=PackedInt32Array(462562098, 1605280492, 2008915509) index="0" unique_id=1509647614]
+[node name="Skeleton3D" parent="Gate/gate/Gate" parent_id_path=PackedInt32Array(462562098, 1605280492, 2113382610) index="0" unique_id=1925604177]
 bones/1/rotation = Quaternion(0.70710677, -1.15202326e-07, -1.15202326e-07, 0.70710677)
 bones/1/scale = Vector3(1, 1, 1)
 bones/3/rotation = Quaternion(-0.5, -0.5, 0.5, 0.5)
@@ -2258,6 +2272,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30222178, 1.9907675, -0.022
 [connection signal="on_pattern_made" from="Levels/Scene13/ChestScene/Chest/Patterned" to="Levels/Scene13/ChestScene/Chest/Pattern" method="set_visible" binds= [false]]
 [connection signal="on_pattern_made" from="Levels/Scene13/ChestScene/ScenePattern" to="Levels/Scene13/ChestScene/Chest/Patterned" method="activate_pattern"]
 [connection signal="on_pattern_made" from="Levels/Scene14/ScenePattern" to="Levels/Scene14/NextArea/NextOnly" method="enable_interactable"]
+[connection signal="on_pattern_made" from="Levels/Scene14/ScenePattern" to="Levels/Scene2/Scenario/Map/CircleDetails" method="set_visible" binds= [true]]
 [connection signal="on_pattern_made" from="Levels/Scene14/ScenePattern" to="Levels/Scene14/Rocks" method="set_visible" binds= [true]]
 [connection signal="on_activated" from="Levels/Credits" to="Levels/Credits/Progress" method="progress"]
 [connection signal="progress_made" from="Levels/Credits/Progress" to="Levels/Credits/Scenario/MeshInstance3D/Label3D8" method="display_progress"]

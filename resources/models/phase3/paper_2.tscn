@@ -1,9 +1,6 @@
 [gd_scene format=4 uid="uid://cc3wngp2a3sod"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnsmg"]
-resource_name = "Grey"
-cull_mode = 2
-albedo_color = Color(0.76078445, 0.7647061, 0.78039235, 1)
+[ext_resource type="Material" uid="uid://cdj1opmtoccxq" path="res://resources/materials/Grey.tres" id="1_1jf4g"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_d3sem"]
 _surfaces = [{
@@ -27,7 +24,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 24,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAAABAAAAAYABwAIAAkABwAKAAgACwAJAAwACwAMAA0A"),
-"material": SubResource("StandardMaterial3D_mnsmg"),
+"material": ExtResource("1_1jf4g"),
 "name": "Grey",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
