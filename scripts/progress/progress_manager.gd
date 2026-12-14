@@ -11,6 +11,14 @@ static var ordered_unlocked_chapters: Array[LevelInfo]:
 		sorted.sort_custom(func(c,d): return c.idx < d.idx)
 		return sorted
 
+
+static var unlocked_songs: Array[SongData]
+static var ordered_unlocked_songs: Array[SongData]:
+	get:
+		var sorted = unlocked_songs.duplicate()
+		sorted.sort_custom(func(c,d): return c.idx < d.idx)
+		return sorted
+
 static func unlock_chapter(level: LevelInfo):
 	if not level.show_in_list:
 		return
@@ -42,3 +50,11 @@ static func percentage() -> int:
 	var having = ProgressManager.progress_markers.filter(func(m): return markers.has(m)).size()
 	
 	return (floori(100 * having / count))
+
+static func add_song(song: SongData) -> bool:
+	if not unlocked_songs.has(song):
+		print("adding: ", song)
+		unlocked_songs.append(song)
+		return true
+	else:
+		return false

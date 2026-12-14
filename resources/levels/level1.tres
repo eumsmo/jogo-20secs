@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bx5am22m0deaw" path="res://scripts/progress/progress_marker.gd" id="2_tdr2p"]
 [ext_resource type="Resource" uid="uid://cd55jhojfbn52" path="res://resources/progress/phase1/entered_phase2.tres" id="3_olam1"]
 [ext_resource type="Resource" uid="uid://5x8rv0jofcv7" path="res://resources/progress/phase1/credits.tres" id="5_olam1"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="7_wlgs3"]
+[ext_resource type="Resource" uid="uid://dyfgg1gigh3gb" path="res://audio/data/post.tres" id="8_opvt0"]
 
 [resource]
 script = ExtResource("1_fvcan")
@@ -16,4 +18,5 @@ pattern = Array[int]([1, 0, 2, 3, 0])
 palette = ExtResource("1_nvddv")
 packed_scene = ExtResource("1_tdr2p")
 progress = Array[ExtResource("2_tdr2p")]([ExtResource("3_olam1"), ExtResource("5_olam1")])
+unlocked_playlist = Array[ExtResource("7_wlgs3")]([ExtResource("8_opvt0")])
 metadata/_custom_type_script = "uid://gps7yv5j2dm7"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://b81ssg2ub0sc3"]
+
+[ext_resource type="AudioStream" uid="uid://bvvdfy15dxj5b" path="res://audio/songs/Ten_Loop.ogg" id="1_71lar"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="2_o46ur"]
+
+[resource]
+script = ExtResource("2_o46ur")
+idx = 10
+audio = ExtResource("1_71lar")
+display_name = "Ten"
+creator = "Crow Shade"
+metadata/_custom_type_script = "uid://dlq6ap3b6phkd"

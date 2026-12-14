@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://c320gcrstgt2e"]
+
+[ext_resource type="AudioStream" uid="uid://bnjkur2gnij5e" path="res://audio/songs/Twelve_Loop.ogg" id="1_xtoeb"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="2_6obf8"]
+
+[resource]
+script = ExtResource("2_6obf8")
+idx = 12
+audio = ExtResource("1_xtoeb")
+display_name = "Twelve"
+creator = "Crow Shade"
+metadata/_custom_type_script = "uid://dlq6ap3b6phkd"

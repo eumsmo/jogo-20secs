@@ -1456,7 +1456,12 @@ scene = NodePath("../../../..")
 [node name="Chest" parent="Levels/Scene13/ChestScene" unique_id=1430990470 instance=ExtResource("19_vg0k6")]
 transform = Transform3D(0.0352208, 0, -0.4987579, 0, 0.5, 0, 0.4987579, 0, 0.0352208, 0, 0, 0)
 
-[node name="ChestMesh" parent="Levels/Scene13/ChestScene/Chest/chest/Chest/Skeleton3D" parent_id_path=PackedInt32Array(1430990470, 546841921, 502810380) index="0" unique_id=1622016736]
+[node name="Skeleton3D" parent="Levels/Scene13/ChestScene/Chest/chest/Chest" parent_id_path=PackedInt32Array(1430990470, 546841921, 1368343211) index="0" unique_id=502810380]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+
+[node name="ChestMesh" parent="Levels/Scene13/ChestScene/Chest/chest/Chest/Skeleton3D" index="0" unique_id=1622016736]
 transform = Transform3D(1, 0, 0, 5.9604645e-08, 1, -4.2632564e-14, 7.1054274e-15, 1.7763568e-15, 1.0000002, -0.0004425645, -0.0003682971, 0.0025534637)
 
 [node name="Lock" parent="Levels/Scene13/ChestScene/Chest" unique_id=42583008 instance=ExtResource("20_22o04")]
@@ -2226,9 +2231,14 @@ marker = ExtResource("40_ra3pq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35007334, 0.014947891, -0.0078115463)
 
 [node name="Skeleton3D" parent="Gate/gate/Gate" parent_id_path=PackedInt32Array(462562098, 1605280492, 2113382610) index="0" unique_id=1925604177]
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/rotation = Quaternion(0.70710677, -1.15202326e-07, -1.15202326e-07, 0.70710677)
 bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
 bones/3/rotation = Quaternion(-0.5, -0.5, 0.5, 0.5)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
 
 [node name="Lock" parent="." unique_id=782141336 instance=ExtResource("20_22o04")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30222178, 1.9907675, -0.02244842)

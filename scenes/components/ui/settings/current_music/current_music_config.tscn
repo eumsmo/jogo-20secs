@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://conkmgqtrmu04"]
+
+[ext_resource type="Script" uid="uid://cylu40k5gmorp" path="res://scenes/components/ui/settings/current_music/current_music_config.gd" id="1_almye"]
+[ext_resource type="FontFile" uid="uid://bfnesbu0hvrb8" path="res://outside_resources/YatraOne-Regular.ttf" id="1_rt8m5"]
+[ext_resource type="Texture2D" uid="uid://b2vh4tx306dlt" path="res://resources/sprites/arrow_ui.png" id="2_i886m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l3pqv"]
+font = ExtResource("1_rt8m5")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ndo8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_4w7qp"]
+font = ExtResource("1_rt8m5")
+font_size = 28
+
+[node name="CurrentMusicConfig" type="VBoxContainer" unique_id=1087016347 node_paths=PackedStringArray("previous_button", "next_button", "music_label")]
+script = ExtResource("1_almye")
+previous_button = NodePath("HBoxContainer/PreviousHolder/Previous")
+next_button = NodePath("HBoxContainer/NextHolder/Next")
+music_label = NodePath("HBoxContainer/ColorRect/Label")
+
+[node name="Label" type="Label" parent="." unique_id=1691552701]
+layout_mode = 2
+text = "Current music:"
+label_settings = SubResource("LabelSettings_l3pqv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2110142428]
+layout_mode = 2
+
+[node name="PreviousHolder" type="Control" parent="HBoxContainer" unique_id=442434333]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Previous" type="TextureButton" parent="HBoxContainer/PreviousHolder" unique_id=1492438958]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_i886m")
+texture_pressed = ExtResource("2_i886m")
+texture_hover = ExtResource("2_i886m")
+texture_disabled = ExtResource("2_i886m")
+texture_focused = ExtResource("2_i886m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ColorRect" type="Panel" parent="HBoxContainer" unique_id=1465778452]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ndo8")
+
+[node name="Label" type="Label" parent="HBoxContainer/ColorRect" unique_id=1581506320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "Current music"
+label_settings = SubResource("LabelSettings_4w7qp")
+horizontal_alignment = 1
+
+[node name="NextHolder" type="Control" parent="HBoxContainer" unique_id=696566588]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Next" type="TextureButton" parent="HBoxContainer/NextHolder" unique_id=2042129165]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(-1, 1)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_i886m")
+texture_pressed = ExtResource("2_i886m")
+texture_hover = ExtResource("2_i886m")
+texture_disabled = ExtResource("2_i886m")
+texture_focused = ExtResource("2_i886m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="HBoxContainer/PreviousHolder/Previous" to="." method="previous"]
+[connection signal="pressed" from="HBoxContainer/NextHolder/Next" to="." method="next"]

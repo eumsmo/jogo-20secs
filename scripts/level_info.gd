@@ -16,3 +16,8 @@ extends Resource
 var achieved_progress_count: int:
 	get:
 		return ProgressManager.count_markers_achieved(self)
+
+@export_group("Music")
+@export var unlocked_playlist: Array[SongData]
+@export var override_song: SongData
+@export var unlock_override_song: bool = false

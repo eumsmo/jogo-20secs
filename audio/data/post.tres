@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://dyfgg1gigh3gb"]
+
+[ext_resource type="AudioStream" uid="uid://5al6qn41dftr" path="res://audio/songs/Post-Dream_Loop.ogg" id="1_nomsp"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="2_si2t3"]
+
+[resource]
+script = ExtResource("2_si2t3")
+idx = 13
+audio = ExtResource("1_nomsp")
+display_name = "Post Dream"
+creator = "Crow Shade"
+metadata/_custom_type_script = "uid://dlq6ap3b6phkd"

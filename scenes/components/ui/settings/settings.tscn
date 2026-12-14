@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://boxjopbydbp7y"]
+
+[ext_resource type="Script" uid="uid://88qoxwgy48s2" path="res://scenes/components/ui/settings/settings.gd" id="1_4ejll"]
+[ext_resource type="FontFile" uid="uid://bfnesbu0hvrb8" path="res://outside_resources/YatraOne-Regular.ttf" id="1_cxj40"]
+[ext_resource type="PackedScene" uid="uid://uj2oybas6spp" path="res://scenes/components/ui/settings/percentage/percentage_field.tscn" id="2_4ejll"]
+[ext_resource type="Shader" uid="uid://cjm4vewxf4a1o" path="res://resources/shaders/circle_close.gdshader" id="2_tdayi"]
+[ext_resource type="Texture2D" uid="uid://3ep5nawta0xm" path="res://resources/sprites/map/v.png" id="3_tdayi"]
+[ext_resource type="PackedScene" uid="uid://conkmgqtrmu04" path="res://scenes/components/ui/settings/current_music/current_music_config.tscn" id="5_4ejll"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cssmx"]
+shader = ExtResource("2_tdayi")
+shader_parameter/dist_limit = 0.0
+shader_parameter/invert_alpha = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_g0i6v"]
+font = ExtResource("1_cxj40")
+font_size = 64
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
+color = Color(1, 1, 1, 1)
+thickness = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_l3pqv"]
+font = ExtResource("1_cxj40")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="ImageTexture" id="ImageTexture_57qmd"]
+
+[node name="Settings" type="Control" unique_id=865308676 node_paths=PackedStringArray("music_field", "sfx_field", "auto_change", "current_music", "continue_holder")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_4ejll")
+music_field = NodePath("Configs/SoundConfigs/FieldsColumn/MusicPercentage")
+sfx_field = NodePath("Configs/SoundConfigs/FieldsColumn/EffectsPercentage")
+auto_change = NodePath("Configs/AutoChangeConfig/CheckBox")
+current_music = NodePath("Configs/CurrentMusicConfig")
+continue_holder = NodePath("Configs/HBoxContainer/ContinueOptions")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=878272548]
+material = SubResource("ShaderMaterial_cssmx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Configs" type="VBoxContainer" parent="." unique_id=1644770172]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Configs" unique_id=1203043355]
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_g0i6v")
+horizontal_alignment = 1
+
+[node name="Control2" type="Control" parent="Configs" unique_id=1189660929]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Configs" unique_id=1476081158]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxLine_g4v7s")
+
+[node name="SoundConfigs" type="HBoxContainer" parent="Configs" unique_id=558410959]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelColumn" type="VBoxContainer" parent="Configs/SoundConfigs" unique_id=820122061]
+layout_mode = 2
+
+[node name="Music" type="Label" parent="Configs/SoundConfigs/LabelColumn" unique_id=1438968912]
+layout_mode = 2
+text = "Music:"
+label_settings = SubResource("LabelSettings_l3pqv")
+
+[node name="Effects" type="Label" parent="Configs/SoundConfigs/LabelColumn" unique_id=1042096957]
+layout_mode = 2
+text = "Effects:"
+label_settings = SubResource("LabelSettings_l3pqv")
+
+[node name="FieldsColumn" type="VBoxContainer" parent="Configs/SoundConfigs" unique_id=1484978264]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicPercentage" parent="Configs/SoundConfigs/FieldsColumn" unique_id=2014735700 instance=ExtResource("2_4ejll")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EffectsPercentage" parent="Configs/SoundConfigs/FieldsColumn" unique_id=1316629859 instance=ExtResource("2_4ejll")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AutoChangeConfig" type="HBoxContainer" parent="Configs" unique_id=784302048]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Configs/AutoChangeConfig" unique_id=361271784]
+layout_mode = 2
+text = "Auto change music:"
+label_settings = SubResource("LabelSettings_l3pqv")
+
+[node name="Control" type="Control" parent="Configs/AutoChangeConfig" unique_id=575970848]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CheckBox" type="CheckBox" parent="Configs/AutoChangeConfig" unique_id=1332688878]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 28
+theme_override_fonts/font = ExtResource("1_cxj40")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yf5fn")
+theme_override_icons/checked = ExtResource("3_tdayi")
+theme_override_icons/unchecked = SubResource("ImageTexture_57qmd")
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="Configs/AutoChangeConfig/CheckBox" unique_id=1511452418]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -18.0
+offset_right = 56.0
+offset_bottom = 46.0
+texture = ExtResource("3_tdayi")
+
+[node name="CurrentMusicConfig" parent="Configs" unique_id=1087016347 instance=ExtResource("5_4ejll")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Configs" unique_id=1613513436]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Configs" unique_id=1313552060]
+layout_mode = 2
+
+[node name="ContinueOptions" type="HBoxContainer" parent="Configs/HBoxContainer" unique_id=45545444]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Configs/HBoxContainer/ContinueOptions" unique_id=1724832702]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_cxj40")
+theme_override_font_sizes/font_size = 36
+text = "Continue"
+
+[node name="Label" type="Label" parent="Configs/HBoxContainer/ContinueOptions" unique_id=1738258241]
+layout_mode = 2
+text = "/ "
+label_settings = SubResource("LabelSettings_l3pqv")
+
+[node name="Button2" type="Button" parent="Configs/HBoxContainer" unique_id=368150377]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_cxj40")
+theme_override_font_sizes/font_size = 36
+text = "Return to Menu"
+
+[connection signal="toggled" from="Configs/AutoChangeConfig/CheckBox" to="Configs/AutoChangeConfig/CheckBox/TextureRect" method="set_visible"]
+[connection signal="pressed" from="Configs/HBoxContainer/ContinueOptions/Button" to="." method="continue_pressed"]
+[connection signal="pressed" from="Configs/HBoxContainer/Button2" to="." method="return_pressed"]

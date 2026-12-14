@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://ck66gicn6p5ul" path="res://scripts/ui/ui_manager.gd" id="1_yatpk"]
 [ext_resource type="Resource" uid="uid://c0dfpalx2y01p" path="res://resources/levels/level1.tres" id="5_0to4s"]
 [ext_resource type="Shader" uid="uid://cjm4vewxf4a1o" path="res://resources/shaders/circle_close.gdshader" id="5_ljqmr"]
-[ext_resource type="Script" uid="uid://h6ugmph3crjx" path="res://scripts/grand_timer.gd" id="5_yatpk"]
 [ext_resource type="Resource" uid="uid://buhgr8f3cvu4b" path="res://resources/levels/level2.tres" id="6_jdsl7"]
 [ext_resource type="Script" uid="uid://q414xr0ekfd7" path="res://scripts/intro_manager.gd" id="6_u2cqw"]
 [ext_resource type="FontFile" uid="uid://bfnesbu0hvrb8" path="res://outside_resources/YatraOne-Regular.ttf" id="6_xj5ry"]
@@ -28,9 +27,11 @@
 [ext_resource type="Texture2D" uid="uid://b2vh4tx306dlt" path="res://resources/sprites/arrow_ui.png" id="19_j7bs0"]
 [ext_resource type="Texture2D" uid="uid://dq82l0icg64rp" path="res://resources/sprites/click.png" id="24_cgdp6"]
 [ext_resource type="Texture2D" uid="uid://c806x075t6ufi" path="res://resources/sprites/egg.png" id="25_c7cwp"]
+[ext_resource type="Texture2D" uid="uid://dgqv3ofr3wg7s" path="res://resources/sprites/cog.png" id="26_7ndo8"]
 [ext_resource type="Script" uid="uid://cuhii717svn2j" path="res://scripts/only_if_marker.gd" id="28_kc7oi"]
 [ext_resource type="Resource" uid="uid://dop2sdlsuhnrw" path="res://resources/progress/phase1/got_the_egg.tres" id="29_v6o0l"]
 [ext_resource type="Script" uid="uid://bni1rponevued" path="res://scripts/show_progress_percentage.gd" id="30_v6o0l"]
+[ext_resource type="PackedScene" uid="uid://boxjopbydbp7y" path="res://scenes/components/ui/settings/settings.tscn" id="31_7ndo8"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ljqmr"]
 blend_mode = 3
@@ -80,7 +81,7 @@ shader = ExtResource("5_ljqmr")
 shader_parameter/dist_limit = 0.0
 shader_parameter/invert_alpha = false
 
-[node name="GameHolder" type="Control" unique_id=2064998560 node_paths=PackedStringArray("shader", "intro")]
+[node name="GameHolder" type="Control" unique_id=2064998560 node_paths=PackedStringArray("shader", "intro", "settings")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,6 +92,7 @@ mouse_filter = 2
 script = ExtResource("1_yatpk")
 shader = NodePath("ShaderController")
 intro = NodePath("SubViewportContainer/SubViewport/Intro")
+settings = NodePath("SubViewportContainer/SubViewport/Settings")
 
 [node name="ShaderController" type="Node" parent="." unique_id=2001990866 node_paths=PackedStringArray("shaded_canvas")]
 script = ExtResource("1_86aum")
@@ -155,7 +157,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Intro" type="Control" parent="SubViewportContainer/SubViewport" unique_id=19263796 node_paths=PackedStringArray("label", "chapter_label", "arrows_holder", "intro_blocker", "intro_fade", "click_show", "game", "timer", "pattern_listener")]
+[node name="Intro" type="Control" parent="SubViewportContainer/SubViewport" unique_id=19263796 node_paths=PackedStringArray("label", "chapter_label", "arrows_holder", "intro_blocker", "intro_fade", "click_show", "kill_on_start", "game", "pattern_listener")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -163,7 +165,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 script = ExtResource("6_u2cqw")
 label = NodePath("Label")
 chapter_label = NodePath("Label/Label")
@@ -171,8 +172,8 @@ arrows_holder = NodePath("HBoxContainer")
 intro_blocker = NodePath("ColorRect")
 intro_fade = NodePath("../Fade/ColorRect")
 click_show = NodePath("ColorRect/TextureRect")
+kill_on_start = [NodePath("ChapterListing"), NodePath("TextureRect"), NodePath("Progress"), NodePath("TextureButton")]
 game = NodePath("../Game")
-timer = NodePath("../../../GrandTimer")
 pattern_listener = NodePath("SimplePatternListener")
 arrows_prefabs = Dictionary[int, PackedScene]({
 0: ExtResource("10_8x14w"),
@@ -446,7 +447,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 1)
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Intro/ChapterListing/Button" unique_id=242209556]
-modulate = Color(0.41598046, 0.41598043, 0.4159804, 1)
+modulate = Color(0.41568628, 0.41568628, 0.41568628, 1)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -527,6 +528,21 @@ grow_horizontal = 0
 text = "999%"
 label_settings = SubResource("LabelSettings_d0u6y")
 
+[node name="TextureButton" type="TextureButton" parent="SubViewportContainer/SubViewport/Intro" unique_id=1261446467]
+modulate = Color(0.41568628, 0.41568628, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_right = 32.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_7ndo8")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Intro" unique_id=1797031567]
 material = SubResource("ShaderMaterial_jdsl7")
 layout_mode = 1
@@ -571,13 +587,8 @@ what = NodePath("../TextureRect")
 script = ExtResource("30_v6o0l")
 label = NodePath("../Progress")
 
-[node name="GrandTimer" type="Node" parent="." unique_id=492224829 node_paths=PackedStringArray("timer")]
-script = ExtResource("5_yatpk")
-timer = NodePath("Timer")
-
-[node name="Timer" type="Timer" parent="GrandTimer" unique_id=638771333]
-wait_time = 20.0
-one_shot = true
+[node name="Settings" parent="SubViewportContainer/SubViewport" unique_id=865308676 instance=ExtResource("31_7ndo8")]
+visible = false
 
 [connection signal="chapter_selected" from="SubViewportContainer/SubViewport/Intro/ChapterListing" to="SubViewportContainer/SubViewport/Intro" method="set_info"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Intro/ChapterListing/Listing/MarginContainer/HBoxContainer/Button" to="SubViewportContainer/SubViewport/Intro/ChapterListing" method="previous"]
@@ -585,6 +596,6 @@ one_shot = true
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Intro/ChapterListing/Listing/Left" to="SubViewportContainer/SubViewport/Intro/ChapterListing" method="previous"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Intro/ChapterListing/Listing/Right" to="SubViewportContainer/SubViewport/Intro/ChapterListing" method="next"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Intro/ChapterListing/Button" to="SubViewportContainer/SubViewport/Intro/ChapterListing" method="show_listing"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/Intro/TextureButton" to="SubViewportContainer/SubViewport/Settings" method="open" binds= [false]]
 [connection signal="gui_input" from="SubViewportContainer/SubViewport/Intro/ColorRect" to="SubViewportContainer/SubViewport/Intro" method="_on_intro_block_input"]
 [connection signal="pattern_added" from="SubViewportContainer/SubViewport/Intro/SimplePatternListener" to="SubViewportContainer/SubViewport/Intro/ChapterListing" method="_on_simple_pattern_listener_pattern_added"]
-[connection signal="on_ended" from="GrandTimer" to="SubViewportContainer/SubViewport/Intro" method="timer_ended"]

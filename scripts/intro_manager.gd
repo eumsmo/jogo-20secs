@@ -8,10 +8,10 @@ extends Control
 @export var intro_blocker: ColorRect
 @export var intro_fade: ColorRect
 @export var click_show: Control
+@export var kill_on_start: Array[Control]
 
 @export_group("Other Refs")
 @export var game: Game
-@export var timer: GrandTimer
 @export var pattern_listener: SimplePatternListener
 var arrow_idx: int = 0
 
@@ -29,7 +29,6 @@ func _ready() -> void:
 	intro_blocker.material = intro_blocker.material.duplicate()
 	
 	game.process_mode = Node.PROCESS_MODE_DISABLED
-	timer.process_mode = Node.PROCESS_MODE_DISABLED
 	pattern_listener.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	if Game.current_level == null:
@@ -59,6 +58,22 @@ func set_info(level_info: LevelInfo):
 	
 	Game.current_level = level_info
 	ProgressManager.unlock_chapter(level_info)
+	
+	var added = level_info.unlocked_playlist.reduce(func(acc, song):
+		var result = ProgressManager.add_song(song)
+		return acc or result
+	, false)
+	
+	if added:
+		GlobalAudioSystem.set_playlist(level_info.unlocked_playlist)
+	
+	if level_info.override_song != null:
+		if level_info.unlock_override_song:
+			ProgressManager.add_song(level_info.override_song)
+			
+		GlobalAudioSystem.override_song(level_info.override_song)
+	else:
+		GlobalAudioSystem.stop_override()
 
 func simple_timer(callback: Callable, inverted: bool = true):
 	var time = 1.0
@@ -98,11 +113,12 @@ func on_pattern_right():
 	
 	simple_timer(func(progress): modulate.a = progress)
 	await transition_circle(intro_fade.material)
-	
-	timer.process_mode = Node.PROCESS_MODE_INHERIT
-	timer.start_timer()
-	
 	process_mode = Node.PROCESS_MODE_DISABLED
+	
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	for c in kill_on_start:
+		c.queue_free()
 
 
 func _on_intro_block_input(event: InputEvent) -> void:
@@ -114,14 +130,13 @@ func _on_intro_block_input(event: InputEvent) -> void:
 			pattern_listener.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-func timer_ended():
+func finish_game():
 	Game.previous_level = Game.current_level
 	bring_back_intro()
 
 func bring_back_intro():
 	process_mode = Node.PROCESS_MODE_INHERIT
 	game.process_mode = Node.PROCESS_MODE_DISABLED
-	timer.process_mode = Node.PROCESS_MODE_DISABLED
 	pattern_listener.process_mode = Node.PROCESS_MODE_DISABLED
 	intro_blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://cu3ls7h205qt"]
+
+[ext_resource type="AudioStream" uid="uid://d2uh8dnc84515" path="res://audio/songs/Six_Loop.ogg" id="1_akdiq"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="2_u6o3l"]
+
+[resource]
+script = ExtResource("2_u6o3l")
+idx = 6
+audio = ExtResource("1_akdiq")
+display_name = "Six"
+creator = "Crow Shade"
+metadata/_custom_type_script = "uid://dlq6ap3b6phkd"

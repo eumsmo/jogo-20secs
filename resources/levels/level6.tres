@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3 uid="uid://c6igsaxw2oq2"]
 
 [ext_resource type="Texture2D" uid="uid://c71n7wde5gocs" path="res://resources/sprites/palettes/palette_hollow.png" id="1_ghngv"]
+[ext_resource type="Resource" uid="uid://b81ssg2ub0sc3" path="res://audio/data/ten.tres" id="1_o0gdu"]
 [ext_resource type="PackedScene" uid="uid://bdgw1dcu5ucco" path="res://scenes/phases/phase_6.tscn" id="1_wqcm4"]
 [ext_resource type="Script" uid="uid://bx5am22m0deaw" path="res://scripts/progress/progress_marker.gd" id="2_mcyp8"]
 [ext_resource type="Resource" uid="uid://deuff63co7i84" path="res://resources/progress/phase6/got_chest.tres" id="3_mcyp8"]
 [ext_resource type="Script" uid="uid://gps7yv5j2dm7" path="res://scripts/level_info.gd" id="3_wqcm4"]
+[ext_resource type="Script" uid="uid://dlq6ap3b6phkd" path="res://scripts/audio/song_data.gd" id="7_opxqk"]
 
 [resource]
 script = ExtResource("3_wqcm4")
@@ -15,4 +17,6 @@ pattern = Array[int]([0, 0, 3, 2, 2])
 palette = ExtResource("1_ghngv")
 packed_scene = ExtResource("1_wqcm4")
 progress = Array[ExtResource("2_mcyp8")]([ExtResource("3_mcyp8")])
+override_song = ExtResource("1_o0gdu")
+unlock_override_song = true
 metadata/_custom_type_script = "uid://gps7yv5j2dm7"

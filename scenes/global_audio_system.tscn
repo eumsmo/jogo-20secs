@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cghsfeq2pwb15"]
+
+[ext_resource type="Script" uid="uid://clatixkj81keq" path="res://scenes/global_audio_system.gd" id="1_cu28i"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_v3v6o"]
+
+[node name="GlobalAudioSystem" type="Node" unique_id=410172325 node_paths=PackedStringArray("song_player", "override_player", "player_player", "stream1_player", "stream2_player")]
+script = ExtResource("1_cu28i")
+song_player = NodePath("PlayerOverride")
+fade_time = 0.5
+override_player = NodePath("LevelOverride")
+player_player = NodePath("PlayerOverride")
+stream1_player = NodePath("Stream1")
+stream2_player = NodePath("Stream2")
+
+[node name="LevelOverride" type="AudioStreamPlayer" parent="." unique_id=1079457097]
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
+
+[node name="PlayerOverride" type="AudioStreamPlayer" parent="." unique_id=1668964274]
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
+
+[node name="Stream1" type="AudioStreamPlayer" parent="." unique_id=1017687339]
+stream = SubResource("AudioStreamPlaylist_v3v6o")
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
+
+[node name="Stream2" type="AudioStreamPlayer" parent="." unique_id=1009544037]
+stream = SubResource("AudioStreamPlaylist_v3v6o")
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
